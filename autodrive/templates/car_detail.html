@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+    {{ car.brand }} {{ car.name }} | AutoDrive Motors{% endblock %}
+{% block content %}
+    <div class="breadcrumbs">
+        <a href="{% url 'index' %}">Home</a> / <a href="{% url 'cars' %}">Explore cars</a> / {{ car.brand }} {{ car.name }}</div>
+    <section class="detail-layout">
+        <div class="detail-image">
+            {% if car.photo %}
+                <img src="{{ car.photo.url }}" alt="{{ car.brand }} {{ car.name }}">
+            {% elif car.image_path %}
+                <img src="{% static 'images/' %}{{ car.image_path }}"
+                     alt="{{ car.brand }} {{ car.name }}">
+            {% elif car.image_url %}
+                <img src="{{ car.image_url }}" alt="{{ car.brand }} {{ car.name }}">
+            {% else %}
+                <img src="{% static 'images/hero-panamera.jpg' %}" alt="{{ car.brand }} {{ car.name }}">
+            {% endif %}
+            <span class="photo-tag">
+                {% if car.featured %}AUTODRIVE FEATURED{% else %}AVAILABLE NOW{% endif %}
+            </span>
+        </div>
+        <div class="detail-info">
+            <div class="eyebrow">{{ car.year }} · {{ car.category }} · {{ car.brand }}</div>
+            <h1>
+                {{ car.brand }} <em>{{ car.name }}</em>
+            </h1>
+            <div class="detail-price">
+                ₹{{ car.price|floatformat:0 }} <small>Ex-showroom price · indicative</small>
+            </div>
+            <p class="detail-description">{{ car.description|default:"A considered choice from the AutoDrive collection. Contact our team for specifications, availability and an in-person walk-around." }}</p>
+            <div class="spec-grid">
+                <div>
+                    <small>FUEL TYPE</small>
+                    <b>{{ car.fuel|default:"Contact us" }}</b>
+                </div>
+                <div>
+                    <small>TRANSMISSION</small>
+                    <b>{{ car.transmission|default:"Contact us" }}</b>
+                </div>
+                <div>
+                    <small>MILEAGE / RANGE</small>
+                    <b>{{ car.mileage|default:"Contact us" }}</b>
+                </div>
+                <div>
+                    <small>SEATING</small>
+                    <b>{{ car.seats }} seats</b>
+                </div>
+            </div>
+            <div class="detail-actions">
+                <a class="btn btn-accent"
+                   href="{% url 'contact' %}?car={{ car.pk }}">Book a test drive ↗</a>
+                <form method="post" action="{% url 'compare_add' car.pk %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{% url 'car_detail' car.pk %}">
+                    <button class="btn btn-outline-dark">Add to compare ⇄</button>
+                </form>
+            </div>
+            {% if user.is_authenticated %}
+                <form method="post" action="{% url 'toggle_saved_car' car.pk %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{% url 'car_detail' car.pk %}">
+                    <button class="save-link">
+                        {% if is_saved %}♥ Remove from saved cars{% else %}♡ Save this vehicle{% endif %}
+                    </button>
+                </form>
+            {% endif %}
+            <p class="detail-note">Prices are indicative and may vary by variant, location, taxes and applicable offers. Speak with our team for an exact on-road quotation.</p>
+        </div>
+    </section>
+    <section class="section vehicle-section">
+        <div class="section-head">
+            <div>
+                <div class="eyebrow">YOU MAY ALSO LIKE</div>
+                <h2>
+                    More to <em>explore.</em>
+                </h2>
+            </div>
+            <a class="text-link" href="{% url 'cars' %}">View all vehicles ↗</a>
+        </div>
+        <div class="vehicle-grid">
+            {% for car in related_cars %}
+                {% include "car_card.html" %}
+            {% empty %}
+                <p>More vehicles are being added to the collection.</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

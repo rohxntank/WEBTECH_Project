@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Manage Inventory | AutoDrive Motors{% endblock %}
+{% block content %}
+    <section class="page-intro admin-intro">
+        <div class="eyebrow">AUTODRIVE OPERATIONS</div>
+        <h1>
+            Vehicle <em>inventory.</em>
+        </h1>
+        <p>Add, update or remove the vehicles displayed in the public catalogue.</p>
+        <div class="admin-actions">
+            <a class="btn btn-accent" href="{% url 'car_create' %}">Add a vehicle +</a>
+            <a class="btn btn-outline-dark" href="{% url 'dashboard' %}">Back to dashboard</a>
+        </div>
+    </section>
+    <section class="section">
+        <form class="inventory-search">
+            <input name="q" value="{{ q }}" placeholder="Search make or model">
+            <button class="btn btn-dark">Search</button>
+        </form>
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Vehicle</th>
+                        <th>Year</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Availability</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for car in cars %}
+                        <tr>
+                            <td>
+                                <b>{{ car.brand }} {{ car.name }}</b>
+                            </td>
+                            <td>{{ car.year }}</td>
+                            <td>{{ car.category }}</td>
+                            <td>₹{{ car.price|floatformat:0 }}</td>
+                            <td>
+                                {% if car.is_available %}
+                                    <span class="status status-scheduled">Available</span>
+                                {% else %}
+                                    <span class="status status-closed">Sold</span>
+                                {% endif %}
+                            </td>
+                            <td class="table-actions">
+                                <a href="{% url 'car_update' car.pk %}">Edit</a>
+                                <form method="post"
+                                      action="{% url 'car_toggle_availability' car.pk %}">
+                                    {% csrf_token %}
+                                    <button>{% if car.is_available %}Mark sold{% else %}Mark available{% endif %}</button>
+                                </form>
+                                <form method="post"
+                                      action="{% url 'car_delete' car.pk %}"
+                                      onsubmit="return confirm('Delete this vehicle from inventory?')">
+                                    {% csrf_token %}
+                                    <button>Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="6">No inventory records found.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+{% endblock %}

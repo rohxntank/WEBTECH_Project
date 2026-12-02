@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}
+    {{ page_title }} | AutoDrive Motors{% endblock %}
+{% block content %}
+    <section class="page-intro">
+        <div class="eyebrow">AUTODRIVE INVENTORY</div>
+        <h1>{{ page_title|default:"Vehicle details" }}.</h1>
+        <p>Keep vehicle information accurate so customers can make informed decisions.</p>
+    </section>
+    <section class="section">
+        <div class="form-panel admin-form">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="admin-form-grid">
+                    {% if car.photo %}
+                        <div class="span-two">
+                            <span class="field-label">Current photo</span>
+                            <img class="inventory-photo-preview"
+                                 src="{{ car.photo.url }}"
+                                 alt="{{ car.display_name }}">
+                        </div>
+                    {% endif %}
+                    {% for field in form %}
+                        <div class="{% if field.name == 'description' or field.name == 'photo' %}span-two{% endif %}">
+                            <label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}
+                            <small class="help-text">{{ field.help_text }}</small>
+                    {% endif %}
+                    {% if field.errors %}
+                        <div class="field-error">{{ field.errors }}</div>
+                    {% endif %}
+                </div>
+{% endfor %}
+</div>
+<div class="admin-actions">
+    <button class="btn btn-accent" type="submit">Save vehicle ↗</button>
+    <a class="btn btn-outline-dark" href="{% url 'car_list' %}">Cancel</a>
+</div>
+</form>
+</div>
+</section>
+{% endblock %}

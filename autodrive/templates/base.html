@@ -1,0 +1,126 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="AutoDrive Motors. Find your next drive.">
+        <title>{% block title %}AutoDrive Motors | Find your next drive{% endblock %}</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap"
+              rel="stylesheet">
+        <link rel="stylesheet" href="{% static 'css/autodrive.css' %}">
+        <script src="{% static 'js/autodrive.js' %}" defer></script>
+    </head>
+    <body class="{% if request.resolver_match.url_name == 'index' %}home-page{% endif %}">
+        <a class="skip-link" href="#main-content">Skip to content</a>
+        <div class="announcement">AUTODRIVE MOTORS <span>·</span> THE DRIVE YOU DESERVE STARTS HERE <span>·</span> BENGALURU</div>
+        <header class="header">
+            <a class="logo" href="{% url 'index' %}">
+                <span class="logo-mark">A</span>
+                <span>AUTODRIVE<small>MOTORS · BENGALURU</small>
+                </span>
+            </a>
+            <button class="mobile-toggle"
+                    type="button"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false"
+                    aria-controls="main-navigation"
+                    data-menu-toggle>
+                ☰
+            </button>
+            <nav id="main-navigation" aria-label="Main navigation" class="nav" data-nav>
+                <a href="{% url 'index' %}">Home</a>
+                <a href="{% url 'cars' %}">Explore cars</a>
+                <a href="{% url 'compare' %}">Compare <small>{{ compare_count }}</small>
+                </a>
+                <a href="{% url 'contact' %}">Book a test drive</a>
+            </nav>
+            <form class="header-search" action="{% url 'cars' %}">
+                <span>⌕</span>
+                <input name="q"
+                       aria-label="Search vehicles"
+                       placeholder="Search make or model..."
+                       value="{{ request.GET.q|default:'' }}">
+            </form>
+            <div class="header-actions">
+                <a href="{% url 'wishlist' %}"
+                   aria-label="Saved cars">♡ <small>{{ saved_count }}</small>
+                </a>
+                {% if user.is_authenticated %}
+                    {% if is_inventory_manager %}
+                        <a href="{% url 'dashboard' %}" class="account-link">Staff dashboard</a>
+                    {% else %}
+                        <a href="{% url 'wishlist' %}"
+                           class="account-link">{{ user.first_name|default:user.username }}</a>
+                    {% endif %}
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button class="link-button">Sign out</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}">Sign in</a>
+                {% endif %}
+            </div>
+        </header>
+        {% if messages %}
+            <div class="messages" role="status">
+                {% for message in messages %}
+                    <div class="toast {{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        <main id="main-content">
+            {% block content %}{% endblock %}
+        </main>
+        <footer class="footer">
+            <div class="footer-main">
+                <div>
+                    <a class="logo footer-logo" href="{% url 'index' %}">
+                        <span class="logo-mark">A</span>
+                        <span>AUTODRIVE<small>MOTORS · BENGALURU</small>
+                        </span>
+                    </a>
+                    <p>
+                        More than a car. A better way
+                        <br>
+                        to find the drive that fits you.
+                    </p>
+                </div>
+                <div>
+                    <b>Discover</b>
+                    <a href="{% url 'cars' %}">All vehicles</a>
+                    <a href="{% url 'cars' %}?category=SUV">SUVs</a>
+                    <a href="{% url 'cars' %}?fuel=Electric">Electric cars</a>
+                    <a href="{% url 'compare' %}">Compare vehicles</a>
+                </div>
+                <div>
+                    <b>Your AutoDrive</b>
+                    <a href="{% url 'wishlist' %}">Saved cars</a>
+                    <a href="{% url 'contact' %}">Book a test drive</a>
+                    {% if is_inventory_manager %}
+                        <a href="{% url 'dashboard' %}">Staff dashboard</a>
+                    {% else %}
+                        <a href="{% url 'login' %}">Customer login</a>
+                    {% endif %}
+                </div>
+                <div>
+                    <b>Visit the showroom</b>
+                    <p>
+                        MG Road, Bengaluru, Karnataka
+                        <br>
+                        Mon–Sat · 9:00 AM – 8:00 PM
+                    </p>
+                    <a class="footer-contact" href="tel:+919876543210">+91 98765 43210</a>
+                    <a class="footer-contact"
+                       href="mailto:sales@autodrivemotors.example">sales@autodrivemotors.example</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 AutoDrive Motors. All rights reserved.</span>
+                <span>Find your road. Find your drive.</span>
+            </div>
+        </footer>
+    </body>
+</html>

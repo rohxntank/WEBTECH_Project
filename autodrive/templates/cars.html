@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Explore Cars | AutoDrive Motors{% endblock %}
+{% block content %}
+    <section class="catalog-hero">
+        <div class="eyebrow">THE AUTODRIVE COLLECTION</div>
+        <h1>
+            Find your <em>next drive.</em>
+        </h1>
+        <p>Browse the collection, narrow down your options and compare the details that matter.</p>
+    </section>
+    <section class="catalog-wrap">
+        <aside class="filters">
+            <div class="filter-title">
+                <b>Refine your search</b>
+                <a href="{% url 'cars' %}">Reset</a>
+            </div>
+            <form method="get" action="{% url 'cars' %}">
+                <label>
+                    Search make or model<input name="q"
+                                               value="{{ selected.q|default:'' }}"
+                                               placeholder="e.g. Hyundai Creta">
+                </label>
+                <label>
+                    Body type<select name="category">
+                    <option value="">All categories</option>
+                    {% for value,label in categories %}
+                        <option value="{{ value }}"
+                                {% if selected.category == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                    </select>
+                </label>
+                <label>
+                    Brand<select name="brand">
+                    <option value="">All brands</option>
+                    {% for value in brands %}
+                        <option value="{{ value }}"
+                                {% if selected.brand == value %}selected{% endif %}>{{ value }}</option>
+                    {% endfor %}
+                    </select>
+                </label>
+                <label>
+                    Fuel type<select name="fuel">
+                    <option value="">Any fuel</option>
+                    {% for value,label in fuels %}
+                        <option value="{{ value }}"
+                                {% if selected.fuel == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                    </select>
+                </label>
+                <label>
+                    Transmission<select name="transmission">
+                    <option value="">Any transmission</option>
+                    {% for value,label in transmissions %}
+                        <option value="{{ value }}"
+                                {% if selected.transmission == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                    </select>
+                </label>
+                <div class="price-filter">
+                    <label>
+                        Min price (₹)<input name="min_price"
+                                            type="number"
+                                            min="0"
+                                            step="50000"
+                                            value="{{ selected.min_price|default:'' }}"
+                                            placeholder="0">
+                    </label>
+                    <label>
+                        Max price (₹)<input name="max_price"
+                                            type="number"
+                                            min="0"
+                                            step="50000"
+                                            value="{{ selected.max_price|default:'' }}"
+                                            placeholder="Any">
+                    </label>
+                </div>
+                <label>
+                    Sort by<select name="sort">
+                    <option value="featured"
+                            {% if selected.sort == "featured" or not selected.sort %}selected{% endif %}>Featured</option>
+                    <option value="price_low"
+                            {% if selected.sort == "price_low" %}selected{% endif %}>Price: low to high</option>
+                    <option value="price_high"
+                            {% if selected.sort == "price_high" %}selected{% endif %}>Price: high to low</option>
+                    <option value="newest"
+                            {% if selected.sort == "newest" %}selected{% endif %}>Recently added</option>
+                    <option value="year"
+                            {% if selected.sort == "year" %}selected{% endif %}>Newest model year</option>
+                    </select>
+                </label>
+                <button class="btn btn-dark full" type="submit">Apply filters ↗</button>
+            </form>
+        </aside>
+        <div class="catalog-results">
+            <div class="results-top">
+                <span>
+                    <b>{{ result_count }}</b> vehicles found</span>
+                <span>Showing available inventory</span>
+            </div>
+            <div class="vehicle-grid">
+                {% for car in cars %}
+                    {% include "car_card.html" %}
+                {% empty %}
+                    <div class="empty-state">
+                        <h3>No vehicles match those filters.</h3>
+                        <p>Try broadening your search or clearing a filter.</p>
+                        <a class="btn btn-dark" href="{% url 'cars' %}">Clear all filters</a>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    <section class="finance-section">
+        <div class="finance-copy">
+            <div class="eyebrow">PLAN YOUR NEXT DRIVE</div>
+            <h2>
+                Make the numbers <em>work.</em>
+            </h2>
+            <p>Get a quick estimate of your monthly car payment. This is an illustration, not a finance offer.</p>
+            <div class="finance-note">Your final EMI depends on lender terms, credit profile, fees and the approved interest rate.</div>
+        </div>
+        <div class="finance-calculator">
+            <div class="form-grid">
+                <div>
+                    <label for="emi-car">Select vehicle</label>
+                    <select id="emi-car">
+                        <option value="">Enter a custom amount</option>
+                        {% for item in calculator_cars %}
+                            <option value="{{ item.price }}">{{ item.brand }} {{ item.name }} · ₹{{ item.price|floatformat:0 }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label for="emi-price">Vehicle price (₹)</label>
+                    <input id="emi-price" type="number" min="1" value="1500000">
+                </div>
+                <div>
+                    <label for="emi-down">Down payment (₹)</label>
+                    <input id="emi-down" type="number" min="0" value="300000">
+                </div>
+                <div>
+                    <label for="emi-rate">Annual interest rate (%)</label>
+                    <input id="emi-rate" type="number" min="0" max="40" step="0.1" value="9.5">
+                </div>
+                <div>
+                    <label for="emi-years">Loan tenure (years)</label>
+                    <select id="emi-years">
+                        <option value="3">3 years</option>
+                        <option value="4">4 years</option>
+                        <option value="5" selected>5 years</option>
+                        <option value="6">6 years</option>
+                        <option value="7">7 years</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn btn-accent"
+                    type="button"
+                    id="emi-calculate">Calculate estimated EMI ↗</button>
+            <div class="emi-result" id="emi-result" aria-live="polite">
+                <small>ESTIMATED MONTHLY EMI</small>
+                <strong>₹—</strong>
+                <span>Enter your details to calculate.</span>
+            </div>
+        </div>
+    </section>
+    <section class="services-band">
+        <div class="eyebrow">MORE THAN THE KEYS</div>
+        <h2>
+            Support for the <em>whole journey.</em>
+        </h2>
+        <div class="services-grid">
+            <article>
+                <b>01</b>
+                <h3>Test drives</h3>
+                <p>Experience the car on the road before making your decision.</p>
+            </article>
+            <article>
+                <b>02</b>
+                <h3>Finance guidance</h3>
+                <p>Understand your options and estimate a monthly payment.</p>
+            </article>
+            <article>
+                <b>03</b>
+                <h3>Exchange assistance</h3>
+                <p>Talk to our team about trading in your current vehicle.</p>
+            </article>
+            <article>
+                <b>04</b>
+                <h3>Personal consultation</h3>
+                <p>Get clear answers on features, variants and availability.</p>
+            </article>
+        </div>
+    </section>
+{% endblock %}

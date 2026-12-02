@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}
+    {{ page_title }} | AutoDrive Motors{% endblock %}
+{% block content %}
+    <section class="auth-layout">
+        <div class="auth-art">
+            <div class="eyebrow">THE AUTODRIVE EXPERIENCE</div>
+            <h2>
+                A better drive
+                <br>
+                starts <em>right here.</em>
+            </h2>
+            <p>Create your account to save vehicles and keep your shortlist close.</p>
+        </div>
+        <div class="auth-form">
+            <div class="eyebrow">CUSTOMER ACCOUNT</div>
+            <h1>{{ page_title }}</h1>
+            <p>
+                {% if auth_mode == "signup" %}Join AutoDrive to save and compare your favourite vehicles.{% else %}Sign in to continue your AutoDrive experience.{% endif %}
+            </p>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.non_field_errors }}{% if auth_mode == "login" %}
+                <input type="hidden" name="next" value="{{ next }}">
+{% endif %}
+{% for field in form %}
+    <div class="form-field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}
+        <div class="help-text">{{ field.help_text|safe }}</div>
+{% endif %}
+{% if field.errors %}
+    <div class="field-error">{{ field.errors }}</div>
+{% endif %}
+</div>
+{% endfor %}
+<button class="btn btn-accent full" type="submit">
+    {% if auth_mode == "signup" %}Create account ↗{% else %}Sign in ↗{% endif %}
+</button>
+</form>
+<p class="auth-switch">
+{% if auth_mode == "signup" %}Already have an account? <a href="{% url 'login' %}">Sign in</a>
+{% else %}New to AutoDrive? <a href="{% url 'signup' %}">Create an account</a>
+{% endif %}
+</p>
+</div>
+</section>
+{% endblock %}

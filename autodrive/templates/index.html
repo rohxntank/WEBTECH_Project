@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}AutoDrive Motors | Find your next drive{% endblock %}
+{% block content %}
+    <section class="hero">
+        <div class="hero-copy">
+            <div class="eyebrow"><i></i> THE AUTODRIVE COLLECTION · BENGALURU</div>
+            <h1>
+                Premium cars.
+                <br>
+                <em>Made for the road.</em>
+            </h1>
+            <p>Find a car that feels like yours. Explore a considered collection, compare what matters, and make your next move with confidence.</p>
+            <div class="hero-ctas">
+                <a class="btn btn-accent"
+                   href="{% url 'cars' %}">Explore the collection <span>↗</span>
+                </a>
+                <a class="text-link" href="{% url 'contact' %}">Book a test drive</a>
+            </div>
+            <div class="hero-proof"><span>✳ Curated vehicles</span><span>✳ Personal assistance</span></div>
+        </div>
+        <div class="hero-art">
+            <img src="{% static 'images/hero-panamera.jpg' %}"
+                 alt="Black Porsche Panamera driving on an open highway"
+                 fetchpriority="high">
+            <div class="art-index">01 / AUTODRIVE</div>
+        </div>
+    </section>
+    <div class="collection-strip" aria-label="Brands in our collection">
+        <span>GREAT DRIVES. EXCEPTIONAL BRANDS.</span>
+        <b>BMW</b>
+        <b>HYUNDAI</b>
+        <b>HONDA</b>
+        <b>mahindra</b>
+        <b>TATA</b>
+    </div>
+    <section class="section">
+        <div class="section-head">
+            <div>
+                <div class="eyebrow">EXPLORE BY CATEGORY</div>
+                <h2>
+                    What moves <em>you?</em>
+                </h2>
+                <p>Start with the kind of drive you have in mind.</p>
+            </div>
+            <a class="text-link" href="{% url 'cars' %}">View all vehicles ↗</a>
+        </div>
+        <div class="category-grid auto-categories">
+            <a class="category-card" href="{% url 'cars' %}?category=SUV">
+                <img src="{% static 'images/cars/xuv700.jpg' %}" alt="SUV">
+                <div>
+                    <span>Powerful SUVs</span>
+                    <b>↗</b>
+                </div>
+            </a>
+            <a class="category-card" href="{% url 'cars' %}?category=Sedan">
+                <img src="{% static 'images/cars/hcity.jpg' %}" alt="Sedan">
+                <div>
+                    <span>Refined sedans</span>
+                    <b>↗</b>
+                </div>
+            </a>
+            <a class="category-card" href="{% url 'cars' %}?category=Electric">
+                <img src="{% static 'images/cars/punch.jpg' %}" alt="Electric car">
+                <div>
+                    <span>Electric mobility</span>
+                    <b>↗</b>
+                </div>
+            </a>
+        </div>
+    </section>
+    <section class="section vehicle-section">
+        <div class="section-head">
+            <div>
+                <div class="eyebrow">THE AUTODRIVE EDIT</div>
+                <h2>
+                    Featured <em>vehicles.</em>
+                </h2>
+                <p>Standout drives worth a closer look.</p>
+            </div>
+            <a class="text-link" href="{% url 'cars' %}">Explore the collection ↗</a>
+        </div>
+        <div class="vehicle-grid">
+            {% for car in featured_cars %}
+                {% include "car_card.html" %}
+            {% empty %}
+                <div class="empty-state">
+                    <h3>Your next car is waiting.</h3>
+                    <p>Add vehicles from the staff inventory dashboard to populate this collection.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+    <section class="editorial">
+        <div>
+            <div class="eyebrow">A BETTER WAY TO CHOOSE</div>
+            <h2>
+                Less guessing.
+                <br>
+                <em>More driving.</em>
+            </h2>
+            <p>Compare the details that matter, save the vehicles you love, and talk to a real person before you make the call.</p>
+            <a class="btn btn-light" href="{% url 'compare' %}">Compare vehicles ↗</a>
+        </div>
+        <img src="{% static 'images/editorial-camaro.jpg' %}"
+             alt="White Chevrolet Camaro in a luxury car showroom"
+             loading="lazy">
+    </section>
+    <section class="section">
+        <div class="section-head">
+            <div>
+                <div class="eyebrow">FRESH TO THE SHOWROOM</div>
+                <h2>
+                    Recently <em>added.</em>
+                </h2>
+            </div>
+            <a class="text-link" href="{% url 'cars' %}?sort=newest">See all vehicles ↗</a>
+        </div>
+        <div class="vehicle-grid">
+            {% for car in latest_cars %}
+                {% include "car_card.html" %}
+            {% empty %}
+                <p>New arrivals will appear here.</p>
+            {% endfor %}
+        </div>
+    </section>
+    <section class="services-band">
+        <div class="eyebrow">THE AUTODRIVE DIFFERENCE</div>
+        <h2>
+            Support for the <em>whole journey.</em>
+        </h2>
+        <div class="services-grid">
+            <article>
+                <b>01</b>
+                <h3>Test drives</h3>
+                <p>Get behind the wheel and experience your shortlist.</p>
+            </article>
+            <article>
+                <b>02</b>
+                <h3>Finance guidance</h3>
+                <p>Understand your options before making a decision.</p>
+            </article>
+            <article>
+                <b>03</b>
+                <h3>Exchange assistance</h3>
+                <p>Talk to our team about your current vehicle.</p>
+            </article>
+            <article>
+                <b>04</b>
+                <h3>Personal consultation</h3>
+                <p>Get straightforward answers from our dealership team.</p>
+            </article>
+        </div>
+    </section>
+    <section class="trust-strip">
+        <div>
+            <b>✳</b>
+            <span>
+                <strong>Curated selection</strong>
+                <small>Quality vehicles, clear details.</small>
+            </span>
+        </div>
+        <div>
+            <b>⇄</b>
+            <span>
+                <strong>Compare with ease</strong>
+                <small>See the details side by side.</small>
+            </span>
+        </div>
+        <div>
+            <b>♡</b>
+            <span>
+                <strong>Your own shortlist</strong>
+                <small>Save the cars you love.</small>
+            </span>
+        </div>
+        <div>
+            <b>⌖</b>
+            <span>
+                <strong>Personal assistance</strong>
+                <small>Real help, from first look to test drive.</small>
+            </span>
+        </div>
+    </section>
+{% endblock %}

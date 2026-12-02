@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Book a Test Drive | AutoDrive Motors{% endblock %}
+{% block content %}
+    <section class="page-intro">
+        <div class="eyebrow">LET'S GET YOU BEHIND THE WHEEL</div>
+        <h1>
+            Make it a <em>real drive.</em>
+        </h1>
+        <p>Book a test drive, ask about pricing or talk through your options. Our team will take it from here.</p>
+    </section>
+    <section class="section contact-layout">
+        <div class="form-panel">
+            <div class="eyebrow">YOUR ENQUIRY</div>
+            <h2>Tell us what you're looking for.</h2>
+            <form method="post" class="enquiry-form">
+                {% csrf_token %}
+                <div class="form-grid">
+                    <div>
+                        <label for="{{ form.full_name.id_for_label }}">Full name</label>{{ form.full_name }}{{ form.full_name.errors }}
+                    </div>
+                    <div>
+                        <label for="{{ form.email.id_for_label }}">Email address</label>{{ form.email }}{{ form.email.errors }}
+                    </div>
+                    <div>
+                        <label for="{{ form.phone.id_for_label }}">Phone number</label>{{ form.phone }}{{ form.phone.errors }}
+                    </div>
+                    <div>
+                        <label for="{{ form.car.id_for_label }}">Vehicle of interest</label>{{ form.car }}{{ form.car.errors }}
+                    </div>
+                    <div>
+                        <label for="{{ form.enquiry_type.id_for_label }}">Enquiry type</label>{{ form.enquiry_type }}{{ form.enquiry_type.errors }}
+                    </div>
+                    <div>
+                        <label for="{{ form.preferred_date.id_for_label }}">Preferred date</label>{{ form.preferred_date }}{{ form.preferred_date.errors }}
+                    </div>
+                    <div>
+                        <label for="{{ form.preferred_time.id_for_label }}">Preferred time</label>{{ form.preferred_time }}{{ form.preferred_time.errors }}
+                    </div>
+                </div>
+                <div class="form-field">
+                    <label for="{{ form.message.id_for_label }}">Message (optional)</label>{{ form.message }}{{ form.message.errors }}
+                </div>
+                <button class="btn btn-accent" type="submit">Send enquiry ↗</button>
+            </form>
+        </div>
+        <aside class="contact-card">
+            <div class="eyebrow">VISIT AUTODRIVE</div>
+            <h2>Let's talk cars.</h2>
+            <p>Get a closer look at the vehicles, compare features and take the one you like for a drive.</p>
+            <div class="contact-detail">
+                <small>SHOWROOM</small>
+                <b>MG Road, Bengaluru, Karnataka</b>
+            </div>
+            <div class="contact-detail">
+                <small>CALL OUR TEAM</small>
+                <b>+91 98765 43210</b>
+            </div>
+            <div class="contact-detail">
+                <small>EMAIL</small>
+                <b>sales@autodrivemotors.example</b>
+            </div>
+            <div class="contact-detail">
+                <small>OPENING HOURS</small>
+                <b>Mon–Sat · 9 AM–8 PM
+                    <br>
+                Sunday · 10 AM–6 PM</b>
+            </div>
+        </aside>
+    </section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+    <section class="success">
+        <div class="success-mark">✓</div>
+        <div class="eyebrow">ENQUIRY RECEIVED</div>
+        <h1>
+            We'll take it <em>from here.</em>
+        </h1>
+        <p>Your enquiry has been submitted to the AutoDrive team. We'll contact you using the details you provided.</p>
+        <a class="btn btn-accent" href="{% url 'cars' %}">Continue exploring ↗</a>
+    </section>
+{% endblock %}

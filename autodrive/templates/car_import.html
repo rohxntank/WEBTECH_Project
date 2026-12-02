@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Bulk inventory upload | AutoDrive Motors{% endblock %}
+{% block content %}
+<section class="page-intro admin-intro"><div class="eyebrow">AUTODRIVE OPERATIONS</div><h1>Bulk <em>inventory upload.</em></h1><p>Update your vehicle catalogue using a formatted Excel workbook.</p></section>
+<section class="section bulk-import">
+  <nav class="import-steps" aria-label="Upload workflow"><span>1. Download template</span><span>→</span><span>2. Fill vehicle data</span><span>→</span><span>3. Upload workbook</span><span>→</span><span>4. View results</span></nav>
+  <p><a class="btn btn-accent" href="{% url 'car_import_template' %}">Download Excel Template</a></p>
+  <form method="post" enctype="multipart/form-data" id="car-import-form">{% csrf_token %}
+    <label for="category">Inventory category</label><select name="category" id="category" required><option value="">Choose category</option>{% for value,label in categories %}<option value="{{ value }}" {% if request.POST.category == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+    <label for="workbook">Excel workbook (.xlsx, maximum 5 MB)</label><input type="file" id="workbook" name="workbook" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required>
+    <p id="selected-file" aria-live="polite">No file selected.</p><p id="file-validation" class="form-error" role="alert"></p>
+    <button class="btn btn-accent" type="submit" id="upload-button">Upload workbook</button><span id="upload-loading" hidden>Importing vehicles…</span>
+  </form>
+  {% if result %}<div class="import-results" role="status"><h2>Import results</h2><div class="stats-grid"><div class="stat-card"><small>PROCESSED</small><strong>{{ result.processed }}</strong></div><div class="stat-card"><small>CREATED</small><strong>{{ result.created }}</strong></div><div class="stat-card"><small>UPDATED</small><strong>{{ result.updated }}</strong></div><div class="stat-card"><small>FAILED</small><strong>{{ result.failed }}</strong></div></div></div>{% endif %}
+  {% if errors %}<h2>Rows to correct</h2><div class="table-wrapper"><table class="data-table"><thead><tr><th>Excel row</th><th>Column</th><th>Error</th></tr></thead><tbody>{% for error in errors %}<tr><td>{{ error.row }}</td><td>{{ error.column }}</td><td>{{ error.message }}</td></tr>{% endfor %}</tbody></table></div><p><a class="text-link" href="{% url 'car_import_error_report' %}">Download error report (CSV)</a></p>{% endif %}
+</section>
+<script src="{% static 'js/car-import.js' %}" defer></script>
+{% endblock %}

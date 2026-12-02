@@ -1,0 +1,9 @@
+[tool.black]
+line-length = 88
+
+[tool.djlint]
+profile = "django"
+indent = 4
+max_line_length = 100
+max_attribute_length = 90
+line_break_after_multiline_tag = true

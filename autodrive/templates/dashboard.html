@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Staff Dashboard | AutoDrive Motors{% endblock %}
+{% block content %}
+    <section class="page-intro admin-intro">
+        <div class="eyebrow">AUTODRIVE OPERATIONS</div>
+        <h1>
+            Staff <em>dashboard.</em>
+        </h1>
+        <p>Inventory, availability and customer enquiries at a glance.</p>
+        <div class="admin-actions">
+            <a class="btn btn-accent" href="{% url 'car_create' %}">Add vehicle +</a>
+            <a class="btn btn-outline-dark" href="{% url 'car_list' %}">Manage inventory</a>
+            <a class="btn btn-outline-dark" href="{% url 'enquiry_list' %}">View enquiries</a>
+            <a class="btn btn-outline-dark" href="{% url 'car_import' %}">Bulk Excel upload</a>
+        </div>
+    </section>
+    <section class="section">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <small>TOTAL INVENTORY</small>
+                <strong>{{ total_cars }}</strong>
+                <span>Vehicles in database</span>
+            </div>
+            <div class="stat-card">
+                <small>AVAILABLE</small>
+                <strong>{{ available_cars }}</strong>
+                <span>Currently listed</span>
+            </div>
+            <div class="stat-card">
+                <small>TOTAL ENQUIRIES</small>
+                <strong>{{ total_enquiries }}</strong>
+                <span>Customer leads</span>
+            </div>
+            <div class="stat-card stat-highlight">
+                <small>NEW ENQUIRIES</small>
+                <strong>{{ new_enquiries }}</strong>
+                <span>Awaiting follow-up</span>
+            </div>
+        </div>
+        <div class="admin-section-head">
+            <div>
+                <div class="eyebrow">CUSTOMER ACTIVITY</div>
+                <h2>
+                    Latest <em>enquiries.</em>
+                </h2>
+            </div>
+            <a class="text-link" href="{% url 'enquiry_list' %}">View all ↗</a>
+        </div>
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Vehicle</th>
+                        <th>Type</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in latest_enquiries %}
+                        <tr>
+                            <td>
+                                <b>{{ item.full_name }}</b>
+                                <small>{{ item.email }}</small>
+                            </td>
+                            <td>{{ item.car|default:"General" }}</td>
+                            <td>{{ item.get_enquiry_type_display }}</td>
+                            <td>{{ item.created_at|date:"d M Y" }}</td>
+                            <td>
+                                <span class="status status-{{ item.status|lower }}">{{ item.get_status_display }}</span>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="5">No customer enquiries yet.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+{% endblock %}

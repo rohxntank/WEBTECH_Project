@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Compare Cars | AutoDrive Motors{% endblock %}
+{% block content %}
+    <section class="page-intro">
+        <div class="eyebrow">MAKE THE RIGHT CALL</div>
+        <h1>
+            Side by <em>side.</em>
+        </h1>
+        <p>Compare up to three vehicles to see which one fits your needs.</p>
+    </section>
+    <section class="section compare-section">
+        {% if compare_cars %}
+            <div class="compare-table-wrap">
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>Details</th>
+                            {% for car in compare_cars %}
+                                <th>
+                                    <div class="compare-car">
+                                        {% if car.photo %}
+                                            <img src="{{ car.photo.url }}"
+                                                 alt="{{ car.display_name }}">
+                                        {% elif car.image_path %}
+                                            <img src="{% static 'images/' %}{{ car.image_path }}"
+                                                 alt="{{ car.display_name }}">
+                                        {% elif car.image_url %}
+                                            <img src="{{ car.image_url }}"
+                                                 alt="{{ car.display_name }}">
+                                        {% else %}
+                                            <img src="{% static 'images/hero-panamera.jpg' %}"
+                                                 alt="{{ car.display_name }}">
+                                        {% endif %}
+                                        <b>{{ car.brand }} {{ car.name }}</b>
+                                        <span>₹{{ car.price|floatformat:0 }}</span>
+                                        <a href="{% url 'car_detail' car.pk %}">View details ↗</a>
+                                        <form method="post"
+                                              action="{% url 'compare_remove' car.pk %}">
+                                            {% csrf_token %}
+                                            <button class="remove-link">Remove</button>
+                                        </form>
+                                    </div>
+                                </th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th>Model year</th>
+                            {% for car in compare_cars %}
+                                <td>{{ car.year }}</td>
+                            {% endfor %}
+                        </tr>
+                        <tr>
+                            <th>Body type</th>
+                            {% for car in compare_cars %}
+                                <td>{{ car.category }}</td>
+                            {% endfor %}
+                        </tr>
+                        <tr>
+                            <th>Fuel</th>
+                            {% for car in compare_cars %}
+                                <td>{{ car.fuel|default:"—" }}</td>
+                            {% endfor %}
+                        </tr>
+                        <tr>
+                            <th>Transmission</th>
+                            {% for car in compare_cars %}
+                                <td>{{ car.transmission|default:"—" }}</td>
+                            {% endfor %}
+                        </tr>
+                        <tr>
+                            <th>Mileage / range</th>
+                            {% for car in compare_cars %}
+                                <td>{{ car.mileage|default:"—" }}</td>
+                            {% endfor %}
+                        </tr>
+                        <tr>
+                            <th>Seats</th>
+                            {% for car in compare_cars %}
+                                <td>{{ car.seats }}</td>
+                            {% endfor %}
+                        </tr>
+                        <tr>
+                            <th>Availability</th>
+                            {% for car in compare_cars %}
+                                <td>
+                                    {% if car.is_available %}Available{% else %}Unavailable{% endif %}
+                                </td>
+                            {% endfor %}
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <h3>Every great choice starts with a comparison.</h3>
+                <p>Add up to three cars from the catalogue to compare them here.</p>
+                <a class="btn btn-dark" href="{% url 'cars' %}">Explore cars ↗</a>
+            </div>
+        {% endif %}
+    </section>
+{% endblock %}

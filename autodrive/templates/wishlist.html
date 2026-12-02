@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Saved Cars | AutoDrive Motors{% endblock %}
+{% block content %}
+    <section class="page-intro">
+        <div class="eyebrow">YOUR AUTODRIVE SHORTLIST</div>
+        <h1>
+            Cars worth <em>another look.</em>
+        </h1>
+        <p>Your saved vehicles, all in one place.</p>
+    </section>
+    <section class="section">
+        <div class="vehicle-grid">
+            {% for saved in saved_cars %}
+                {% with car=saved.car %}
+                    {% include "car_card.html" %}
+                {% endwith %}
+            {% empty %}
+                <div class="empty-state">
+                    <h3>Your shortlist is waiting.</h3>
+                    <p>Save vehicles as you explore and they’ll show up here.</p>
+                    <a class="btn btn-dark" href="{% url 'cars' %}">Explore vehicles ↗</a>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

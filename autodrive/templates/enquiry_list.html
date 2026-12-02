@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Customer Enquiries | AutoDrive Motors{% endblock %}
+{% block content %}
+    <section class="page-intro admin-intro">
+        <div class="eyebrow">AUTODRIVE OPERATIONS</div>
+        <h1>
+            Customer <em>enquiries.</em>
+        </h1>
+        <p>Review incoming leads and update their follow-up status.</p>
+        <div class="admin-actions">
+            <a class="btn btn-outline-dark" href="{% url 'dashboard' %}">Back to dashboard</a>
+        </div>
+    </section>
+    <section class="section">
+        <div class="filter-inline">
+            <span>Filter by status</span>
+            <form method="get">
+                <select name="status">
+                    <option value="">All statuses</option>
+                    {% for value,label in statuses %}
+                        <option value="{{ value }}"
+                                {% if selected_status == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                    <option value="NEW"
+                            {% if selected_status == "NEW" %}selected{% endif %}>New</option>
+                    <option value="CONTACTED"
+                            {% if selected_status == "CONTACTED" %}selected{% endif %}>Contacted</option>
+                    <option value="SCHEDULED"
+                            {% if selected_status == "SCHEDULED" %}selected{% endif %}>Scheduled</option>
+                    <option value="CLOSED"
+                            {% if selected_status == "CLOSED" %}selected{% endif %}>Closed</option>
+                </select>
+                <button class="btn btn-dark">Apply</button>
+            </form>
+        </div>
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Vehicle</th>
+                        <th>Enquiry</th>
+                        <th>Preferred slot</th>
+                        <th>Message</th>
+                        <th>Update status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in enquiries %}
+                        <tr>
+                            <td>
+                                <b>{{ item.full_name }}</b>
+                                <small>{{ item.email }} · {{ item.phone }}</small>
+                            </td>
+                            <td>{{ item.car|default:"General" }}</td>
+                            <td>{{ item.get_enquiry_type_display }}</td>
+                            <td>{{ item.preferred_date|default:"—" }} {{ item.preferred_time|default:"" }}</td>
+                            <td>{{ item.message|default:"—"|truncatechars:70 }}</td>
+                            <td>
+                                <form method="post"
+                                      action="{% url 'enquiry_update' item.pk %}"
+                                      class="status-form">
+                                    {% csrf_token %}
+                                    <select name="status">
+                                        <option value="NEW"
+                                                {% if item.status == "NEW" %}selected{% endif %}>New</option>
+                                        <option value="CONTACTED"
+                                                {% if item.status == "CONTACTED" %}selected{% endif %}>Contacted</option>
+                                        <option value="SCHEDULED"
+                                                {% if item.status == "SCHEDULED" %}selected{% endif %}>Scheduled</option>
+                                        <option value="CLOSED"
+                                                {% if item.status == "CLOSED" %}selected{% endif %}>Closed</option>
+                                    </select>
+                                    <button class="text-link">Save</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="6">No enquiries match this filter.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+{% endblock %}
